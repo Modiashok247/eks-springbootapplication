@@ -1,3 +1,4 @@
+
 kind: ConfigMap
 apiVersion: v1
 metadata:
@@ -60,7 +61,7 @@ spec:
     spec:
       containers:
       - name: springappcontainer
-        image: dockerhandson/spring-boot-mongo
+        image: niranjanreddy1231/mongospring
         ports:
         - containerPort: 8080
         env:
@@ -87,7 +88,7 @@ spec:
   ports:
   - port: 80
     targetPort: 8080
-  type: NodePort
+  type: LoadBalancer
 ---
 # Mongo db pod with volumes(HostPath)
 apiVersion: apps/v1
@@ -139,3 +140,4 @@ spec:
   ports:
   - port: 27017
     targetPort: 27017
+
